@@ -30,6 +30,22 @@ Initialize Codex hooks and generated-artifact ignores:
 agent-worktrace init-codex
 ```
 
+Initialize optional process docs:
+
+```bash
+agent-worktrace init-process
+```
+
+This creates:
+
+```text
+AGENTS.md
+docs/work/agent_process_note.md
+docs/work/ledger.md
+docs/work/traces/index.md
+docs/work/workstreams/
+```
+
 Run a synthetic smoke session without invoking external shell commands:
 
 ```bash
@@ -55,6 +71,8 @@ agent-worktrace build-request --session <session_id>
 ```
 
 `init-codex` refuses to overwrite an existing `.codex/hooks.json` unless `--force` is passed. With `--force`, it overwrites only `.codex/hooks.json` and leaves other `.codex/` files alone.
+
+`init-process` refuses to overwrite existing managed process files unless `--force` is passed. With `--force`, it overwrites only the starter process files and does not delete existing workstream or trace-note files.
 
 ## Codex hooks
 

@@ -7,6 +7,7 @@ from agent_worktrace import __version__
 from agent_worktrace.core.consumer_cli import (
     inspect_session,
     install_codex_hooks,
+    install_process_docs,
     list_session_summaries,
     run_smoke,
 )
@@ -19,6 +20,8 @@ def main() -> int:
     subparsers = parser.add_subparsers(dest="command")
     init_codex = subparsers.add_parser("init-codex", help="install Codex hook template into the current repo")
     init_codex.add_argument("--force", action="store_true", help="overwrite .codex/hooks.json if it already exists")
+    init_process = subparsers.add_parser("init-process", help="install starter process docs into the current repo")
+    init_process.add_argument("--force", action="store_true", help="overwrite managed process starter files if they already exist")
     subparsers.add_parser("smoke", help="run a synthetic local observer smoke session")
     subparsers.add_parser("sessions", help="list local observer sessions")
     inspect = subparsers.add_parser("inspect", help="inspect one observer session")
@@ -39,6 +42,17 @@ def main() -> int:
             return 2
         print(f"hooks {result.hooks_action}: {result.hooks_path}")
         print(f"gitignore {result.gitignore_action}: {result.gitignore_path}")
+        return 0
+    if args.command == "init-process":
+        try:
+            result = install_process_docs(force=args.force)
+        except FileExistsError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        for action, path in result.file_actions:
+            print(f"{action}: {path}")
+        for path in result.directories:
+            print(f"directory ready: {path}")
         return 0
     if args.command == "smoke":
         try:

@@ -23,4 +23,12 @@ def test_readme_mentions_persistence_request_artifact() -> None:
     assert "persistence_request.json" in readme
     assert "build-request" in readme
     assert "init-codex" in readme
+    assert "init-process" in readme
     assert "smoke" in readme
+
+
+def test_package_data_includes_process_templates() -> None:
+    pyproject = Path("pyproject.toml").read_text(encoding="utf-8")
+
+    assert '"templates/*.json"' in pyproject
+    assert '"templates/*.md"' in pyproject

@@ -46,7 +46,7 @@ Do not create additional workstream folders or local workstream indexes unless e
 
 Do not use `docs/work/traces/` as a substitute for serious workstream documents. Trace notes are fallback/recoverability artifacts.
 
-For small breadcrumbs that do not change project state, append `docs/work/trace.md` instead of updating the project ledger.
+For small breadcrumbs that do not change project state, append `docs/work/traces/index.md` instead of updating the project ledger.
 
 Final responses should include:
 

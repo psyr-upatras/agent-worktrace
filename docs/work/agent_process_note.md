@@ -74,11 +74,11 @@ Boundary/result, evidence, verification, deferred work, and next action clustere
 Trace note:
 `docs/work/traces/<slug>.md`; fallback, debug, recoverability repair, or conceptual residue. Trace notes are not substitutes for workstream documents.
 
-Trace log:
-`docs/work/trace.md`; low-friction breadcrumbs for small observations, implementation facts, minor deferred questions, debug notes, and recoverability details. Use it only when the note does not change project or workstream state and does not warrant a project ledger update, workstream document, or trace note.
-
 Trace index:
-Optional future routing surface for trace notes. Create it only when explicitly requested.
+`docs/work/traces/index.md`; low-friction breadcrumbs for small observations, implementation facts, minor deferred questions, debug notes, and recoverability details. Use it only when the note does not change project or workstream state and does not warrant a project ledger update, workstream document, or standalone trace note.
+
+Trace notes:
+Standalone files under `docs/work/traces/<slug>.md` for fallback, debug, recoverability repair, or conceptual residue that is too dense for the trace index. Trace notes are not substitutes for workstream documents.
 
 When project or workstream state changes, boundary/result, evidence, verification, deferred work, and next action should be visible together.
 

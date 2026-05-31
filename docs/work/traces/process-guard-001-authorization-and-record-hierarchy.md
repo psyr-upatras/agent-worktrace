@@ -28,11 +28,11 @@ Running process history inside a workstream document: what changed, files touche
 Embedded closure:
 Boundary/result, evidence, verification, deferred work, and next action clustered when a boundary is reached.
 
+Trace index:
+Low-friction breadcrumb surface at `docs/work/traces/index.md` for small observations, implementation facts, minor deferred questions, debug notes, and recoverability details.
+
 Trace notes:
 Separate low-level fallback, scratch, debug, recoverability repair, or conceptual residue under `docs/work/traces/`. They are not substitutes for workstream documents or embedded tracing.
-
-Trace index:
-Optional future routing surface for trace notes.
 
 ## Operational modes
 

@@ -23,7 +23,7 @@ agent-worktrace = "agent_worktrace.cli.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-agent_worktrace = ["templates/*.json"]
+agent_worktrace = ["templates/*.json", "templates/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

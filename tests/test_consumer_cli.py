@@ -60,6 +60,43 @@ def test_init_codex_gitignore_entry_is_idempotent(tmp_path: Path) -> None:
     assert lines.count("artifacts/process_observer/") == 1
 
 
+def test_init_process_creates_starter_docs(tmp_path: Path) -> None:
+    result = run_cli(tmp_path, "init-process")
+
+    assert result.returncode == 0
+    assert "created:" in result.stdout
+    assert "directory ready:" in result.stdout
+    assert (tmp_path / "AGENTS.md").exists()
+    assert (tmp_path / "docs" / "work" / "agent_process_note.md").exists()
+    assert (tmp_path / "docs" / "work" / "ledger.md").exists()
+    assert (tmp_path / "docs" / "work" / "traces" / "index.md").exists()
+    assert (tmp_path / "docs" / "work" / "workstreams").is_dir()
+
+
+def test_init_process_refuses_overwrite_without_force(tmp_path: Path) -> None:
+    first = run_cli(tmp_path, "init-process")
+    second = run_cli(tmp_path, "init-process")
+
+    assert first.returncode == 0
+    assert second.returncode != 0
+    assert "rerun with --force" in second.stderr
+
+
+def test_init_process_force_overwrites_managed_files_only(tmp_path: Path) -> None:
+    run_cli(tmp_path, "init-process")
+    agents = tmp_path / "AGENTS.md"
+    extra = tmp_path / "docs" / "work" / "workstreams" / "demo" / "index.md"
+    extra.parent.mkdir(parents=True)
+    agents.write_text("custom\n", encoding="utf-8")
+    extra.write_text("keep\n", encoding="utf-8")
+
+    result = run_cli(tmp_path, "init-process", "--force")
+
+    assert result.returncode == 0
+    assert agents.read_text(encoding="utf-8").startswith("# Agent Instructions")
+    assert extra.read_text(encoding="utf-8") == "keep\n"
+
+
 def test_smoke_creates_session_and_request(tmp_path: Path) -> None:
     result = run_cli(tmp_path, "smoke")
 

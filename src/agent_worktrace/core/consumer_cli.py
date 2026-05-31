@@ -15,6 +15,12 @@ from agent_worktrace.hooks.stop_observer import observe_stop
 
 IGNORE_ENTRY = "artifacts/process_observer/"
 TEMPLATE_RESOURCE = "codex_hooks.json"
+PROCESS_TEMPLATE_FILES = {
+    "AGENTS.md": "AGENTS.md",
+    "docs/work/agent_process_note.md": "agent_process_note.md",
+    "docs/work/ledger.md": "ledger.md",
+    "docs/work/traces/index.md": "trace_index.md",
+}
 
 
 @dataclass(frozen=True)
@@ -23,6 +29,13 @@ class InitResult:
     gitignore_path: Path
     hooks_action: str
     gitignore_action: str
+
+
+@dataclass(frozen=True)
+class ProcessInitResult:
+    root: Path
+    file_actions: list[tuple[str, str]]
+    directories: list[Path]
 
 
 @dataclass(frozen=True)
@@ -61,8 +74,28 @@ def install_codex_hooks(root: str | Path | None = None, force: bool = False) -> 
     return InitResult(hooks_path=hooks_path, gitignore_path=gitignore_path, hooks_action=hooks_action, gitignore_action=gitignore_action)
 
 
-def read_template_text() -> str:
-    return resources.files("agent_worktrace.templates").joinpath(TEMPLATE_RESOURCE).read_text(encoding="utf-8")
+def install_process_docs(root: str | Path | None = None, force: bool = False) -> ProcessInitResult:
+    repo_root = target_root(root)
+    existing = [relative for relative in PROCESS_TEMPLATE_FILES if (repo_root / relative).exists()]
+    if existing and not force:
+        names = ", ".join(existing)
+        raise FileExistsError(f"process files already exist: {names}; rerun with --force to overwrite managed files")
+
+    actions: list[tuple[str, str]] = []
+    for relative, resource_name in PROCESS_TEMPLATE_FILES.items():
+        path = repo_root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        action = "updated" if path.exists() else "created"
+        path.write_text(read_template_text(resource_name), encoding="utf-8")
+        actions.append((action, str(path)))
+
+    workstreams = repo_root / "docs" / "work" / "workstreams"
+    workstreams.mkdir(parents=True, exist_ok=True)
+    return ProcessInitResult(root=repo_root, file_actions=actions, directories=[workstreams])
+
+
+def read_template_text(resource_name: str = TEMPLATE_RESOURCE) -> str:
+    return resources.files("agent_worktrace.templates").joinpath(resource_name).read_text(encoding="utf-8")
 
 
 def ensure_gitignore_entry(path: Path) -> str:
