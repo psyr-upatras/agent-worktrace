@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-worktrace"
+version = "0.1.0"
+description = "Deterministic hook observation for coding-agent work traces."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "agent-worktrace contributors" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+agent-worktrace = "agent_worktrace.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_worktrace = ["templates/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
